@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://ancient-knowledge.onrender.com";
+const API = "http://ancient-knowledge.onrender.com/api";
 const empty = { title: "", tradition: "", body: "", image: "" };
 
 export default function App() {
