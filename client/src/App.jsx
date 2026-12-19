@@ -1,0 +1,86 @@
+import { useEffect, useState } from "react";
+
+const API = "http://localhost:5000/api";
+const empty = { title: "", tradition: "", body: "", image: "" };
+
+export default function App() {
+  const [notes, setNotes] = useState([]);
+  const [f, setF] = useState(empty);
+  const [pw, setPw] = useState("");
+  const [admin, setAdmin] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  const load = () =>
+    fetch(`${API}/notes`).then((r) => r.json()).then(setNotes);
+
+  useEffect(() => { load(); }, []);
+
+  const headers = {
+    "Content-Type": "application/json",
+    "x-admin-password": pw,
+  };
+
+  const login = async () => {
+    const r = await fetch(`${API}/login`, { method: "POST", headers });
+    if (r.ok) { setAdmin(true); setMsg(""); }
+    else setMsg("Wrong password");
+  };
+
+  const change = (e) => setF({ ...f, [e.target.name]: e.target.value });
+
+  const add = async () => {
+    if (!f.title || !f.body) return;
+    await fetch(`${API}/notes`, { method: "POST", headers, body: JSON.stringify(f) });
+    setF(empty);
+    load();
+  };
+
+  const remove = async (id) => {
+    await fetch(`${API}/notes/${id}`, { method: "DELETE", headers });
+    load();
+  };
+
+  const box = { display: "block", width: "100%", margin: "6px 0", padding: 8 };
+
+  return (
+    <main style={{ maxWidth: 700, margin: "0 auto", padding: 20 }}>
+      <h1>Ancient Knowledge</h1>
+
+      {!admin ? (
+        <details>
+          <summary>Admin login</summary>
+          <input style={box} type="password" placeholder="Admin password"
+            value={pw} onChange={(e) => setPw(e.target.value)} />
+          <button onClick={login}>Log in</button>
+          {msg && <p>{msg}</p>}
+        </details>
+      ) : (
+        <section>
+          <h3>Add a note</h3>
+          <input style={box} name="title" placeholder="Title" value={f.title} onChange={change} />
+          <input style={box} name="tradition" placeholder="Tradition" value={f.tradition} onChange={change} />
+          <textarea style={box} name="body" rows="4" placeholder="Information" value={f.body} onChange={change} />
+          <input style={box} name="image" placeholder="Photo file name, e.g. photo1.jpeg" value={f.image} onChange={change} />
+          <button onClick={add}>Add note</button>{" "}
+          <button onClick={() => { setAdmin(false); setPw(""); }}>Log out</button>
+        </section>
+      )}
+
+      <hr style={{ margin: "30px 0" }} />
+
+      {notes.length === 0 && <p>No notes yet.</p>}
+      {notes.map((n) => (
+        <article key={n._id} style={{ marginBottom: 30 }}>
+          <h2>{n.title}</h2>
+          <small>{n.tradition}</small>
+          {n.image && (
+            <img src={`/images/${n.image}`} alt={n.title}
+              style={{ maxWidth: "100%", display: "block", margin: "10px 0" }} />
+          )}
+          <p>{n.body}</p>
+          {admin && <button onClick={() => remove(n._id)}>Delete</button>}
+        </article>
+      ))}
+    </main>
+  );
+}
