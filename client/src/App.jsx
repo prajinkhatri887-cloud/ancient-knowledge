@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 
 const API = "https://ancient-knowledge.onrender.com/api";
-const empty = { title: "", tradition: "", body: "", image: "" };
+const empty = { title: "", tradition: "", body: "", image: "" }; const CLOUD = "vqqpspgw";
+const PRESET = "zfhgnjah";
 
 export default function App() {
   const [notes, setNotes] = useState([]);
