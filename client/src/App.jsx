@@ -8,7 +8,7 @@ export default function App() {
   const [f, setF] = useState(empty);
   const [pw, setPw] = useState("");
   const [admin, setAdmin] = useState(false);
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState("");const showAdmin = window.location.hash === "#admin";
 
   const load = () =>
     fetch(`${API}/notes`).then((r) => r.json()).then(setNotes);
@@ -46,8 +46,8 @@ export default function App() {
     <main style={{ maxWidth: 700, margin: "0 auto", padding: 20 }}>
       <h1>Ancient Knowledge</h1>
 
-      {!admin ? (
-        <details>
+{!admin && !showAdmin ? null : !admin ? (        
+<details>
           <summary>Admin login</summary>
           <input style={box} type="password" placeholder="Admin password"
             value={pw} onChange={(e) => setPw(e.target.value)} />
