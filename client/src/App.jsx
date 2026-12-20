@@ -26,7 +26,17 @@ export default function App() {
     if (r.ok) { setAdmin(true); setMsg(""); }
     else setMsg("Wrong password");
   };
-
+const upload = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const data = new FormData();
+  data.append("file", file);
+  data.append("upload_preset", PRESET);
+  const r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`, { method: "POST", body: data });
+  const j = await r.json();
+  if (j.secure_url) setF({ ...f, image: j.secure_url });
+  else setMsg("Upload failed");
+};
   const change = (e) => setF({ ...f, [e.target.name]: e.target.value });
 
   const add = async () => {
@@ -61,7 +71,7 @@ export default function App() {
           <input style={box} name="title" placeholder="Title" value={f.title} onChange={change} />
           <input style={box} name="tradition" placeholder="Tradition" value={f.tradition} onChange={change} />
           <textarea style={box} name="body" rows="4" placeholder="Information" value={f.body} onChange={change} />
-          <input style={box} name="image" placeholder="Photo file name, e.g. photo1.jpeg" value={f.image} onChange={change} />
+          <input type="file" accept="image/*" onChange={upload} />
           <button onClick={add}>Add note</button>{" "}
           <button onClick={() => { setAdmin(false); setPw(""); }}>Log out</button>
         </section>
@@ -75,7 +85,7 @@ export default function App() {
           <h2>{n.title}</h2>
           <small>{n.tradition}</small>
           {n.image && (
-            <img src={`/images/${n.image}`} alt={n.title}
+           <img src={n.image.startsWith("http") ? n.image : `/images/${n.image}`} alt={n.title}
               style={{ maxWidth: "100%", display: "block", margin: "10px 0" }} />
           )}
           <p>{n.body}</p>
