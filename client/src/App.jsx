@@ -39,13 +39,20 @@ const upload = async (e) => {
   else setMsg("Upload failed");
 };
   const change = (e) => setF({ ...f, [e.target.name]: e.target.value });
+const add = async () => {
+  if (!f.title || !f.body) return;
+  const url = editId ? `${API}/notes/${editId}` : `${API}/notes`;
+  await fetch(url, { method: editId ? "PUT" : "POST", headers, body: JSON.stringify(f) });
+  setF(empty);
+  setEditId(null);
+  load();
+};
 
-  const add = async () => {
-    if (!f.title || !f.body) return;
-    await fetch(`${API}/notes`, { method: "POST", headers, body: JSON.stringify(f) });
-    setF(empty);
-    load();
-  };
+const edit = (n) => {
+  setF({ title: n.title, tradition: n.tradition, body: n.body, image: n.image });
+  setEditId(n._id);
+  window.scrollTo(0, 0);
+};
 
   const remove = async (id) => {
     await fetch(`${API}/notes/${id}`, { method: "DELETE", headers });
