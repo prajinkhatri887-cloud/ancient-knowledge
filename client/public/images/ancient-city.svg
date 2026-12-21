@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <g id="temple">
+      <rect x="-70" y="-30" width="140" height="30"/>
+      <rect x="-45" y="-70" width="90" height="40"/>
+      <polygon points="-80,-70 80,-70 40,-95 -40,-95"/>
+      <rect x="-30" y="-110" width="60" height="15"/>
+      <polygon points="-55,-110 55,-110 25,-132 -25,-132"/>
+      <rect x="-18" y="-145" width="36" height="13"/>
+      <polygon points="-35,-145 35,-145 12,-165 -12,-165"/>
+      <rect x="-2" y="-190" width="4" height="25"/>
+      <polygon points="-8,-190 8,-190 0,-210"/>
+    </g>
+    <g id="stupa">
+      <path d="M-70 0 A70 62 0 0 1 70 0 Z"/>
+      <rect x="-18" y="-86" width="36" height="26"/>
+      <polygon points="-13,-86 13,-86 0,-170"/>
+      <circle cx="0" cy="-174" r="5"/>
+    </g>
+    <g id="house">
+      <rect x="0" y="-40" width="50" height="40"/>
+      <polygon points="-6,-40 56,-40 25,-65"/>
+    </g>
+  </defs>
+  <g fill="#16213A">
+    <path opacity=".12" d="M0 360V200L120 130L200 190L330 90L470 210L600 150L760 230L900 120L1050 215L1200 100L1350 200L1480 140L1600 210V360Z"/>
+    <path opacity=".18" d="M0 360V290Q200 230 400 285T800 280T1200 275T1600 285V360Z"/>
+    <g opacity=".55">
+      <use href="#temple" transform="translate(400 360)"/>
+      <use href="#temple" transform="translate(1150 360) scale(1.2)"/>
+      <use href="#temple" transform="translate(1480 360) scale(.8)"/>
+      <use href="#stupa" transform="translate(800 360)"/>
+      <use href="#house" transform="translate(40 360)"/>
+      <use href="#house" transform="translate(115 360)"/>
+      <use href="#house" transform="translate(200 360)"/>
+      <use href="#house" transform="translate(520 360)"/>
+      <use href="#house" transform="translate(600 360)"/>
+      <use href="#house" transform="translate(960 360)"/>
+      <use href="#house" transform="translate(1290 360)"/>
+      <use href="#house" transform="translate(1350 360)"/>
+      <rect x="0" y="345" width="1600" height="15"/>
+    </g>
+  </g>
+</svg>
