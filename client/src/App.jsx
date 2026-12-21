@@ -80,7 +80,7 @@ const edit = (n) => {
           <input style={box} name="tradition" placeholder="Tradition" value={f.tradition} onChange={change} />
           <textarea style={box} name="body" rows="4" placeholder="Information" value={f.body} onChange={change} />
           <input type="file" accept="image/*" onChange={upload} />
-          <button onClick={add}>Add note</button>{" "}
+          <button onClick={add}>{editId ? "Save changes" : "Add note"}</button>{" "}
           <button onClick={() => { setAdmin(false); setPw(""); }}>Log out</button>
         </section>
       )}
@@ -97,7 +97,12 @@ const edit = (n) => {
               style={{ maxWidth: "100%", display: "block", margin: "10px 0" }} />
           )}
           <p>{n.body}</p>
-          {admin && <button onClick={() => remove(n._id)}>Delete</button>}
+          {admin && (
+  <>
+    <button onClick={() => edit(n)}>Edit</button>{" "}
+    <button onClick={() => remove(n._id)}>Delete</button>
+  </>
+)}
         </article>
       ))}
     </main>
