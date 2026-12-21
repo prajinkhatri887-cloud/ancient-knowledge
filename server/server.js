@@ -28,9 +28,8 @@ app.post("/api/notes", isAdmin, async (req, res) => {
   res.status(201).json(await Note.create(req.body));
 });
 
-app.delete("/api/notes/:id", isAdmin, async (req, res) => {
-  await Note.findByIdAndDelete(req.params.id);
-  res.json({ ok: true });
+app.put("/api/notes/:id", isAdmin, async (req, res) => {
+  res.json(await Note.findByIdAndUpdate(req.params.id, req.body, { new: true }));
 });
 
 mongoose

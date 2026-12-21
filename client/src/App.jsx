@@ -10,6 +10,7 @@ export default function App() {
   const [pw, setPw] = useState("");
   const [admin, setAdmin] = useState(false);
   const [msg, setMsg] = useState("");const showAdmin = window.location.hash === "#admin";
+  const [editId, setEditId] = useState(null);
 
   const load = () =>
     fetch(`${API}/notes`).then((r) => r.json()).then(setNotes);
